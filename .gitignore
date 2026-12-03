@@ -1,0 +1,17 @@
+# Build e IDE
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+
+# Configuracoes locais e dados
+.env
+.env.*
+!.env.example
+*.log
+*.db
+*.mv.db
+
+# Banco local do simulador
+data/
