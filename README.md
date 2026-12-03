@@ -1,4 +1,6 @@
-# BankGuard
+# BankGuard — Transaction Risk Engine
+
+[![Java CI](https://github.com/brodyandre/bankguard-transaction-risk-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brodyandre/bankguard-transaction-risk-api/actions/workflows/ci.yml) ![Java 21](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.16-green) ![Licença MIT](https://img.shields.io/badge/Licença-MIT-blue)
 
 O BankGuard é um projeto de estudo desenvolvido para o desafio de Design Patterns do bootcamp Itaú — Java com Inteligência Artificial, da DIO. A ideia é simular uma análise de risco transacional antes que uma operação financeira possa seguir.
 
@@ -49,6 +51,22 @@ A decisão será REVIEW, com 70 pontos e os motivos HIGH_TRANSACTION_AMOUNT e NE
 
 Uma rejeição de negócio também é registrada e retorna HTTP 201. Entradas inválidas devolvem HTTP 400; um identificador válido e inexistente retorna HTTP 404.
 
+## Demonstração
+
+Abaixo está o resultado de uma análise Pix executada no Swagger, com dados sintéticos. A operação de R$ 2.500,00 em um dispositivo novo atingiu 70 pontos e foi encaminhada para revisão.
+
+![Resposta HTTP 201 da API BankGuard no Swagger, com decisão REVIEW e 70 pontos](docs/images/swagger-review.webp)
+
+A decisão de negócio não é o código HTTP: mesmo uma operação rejeitada pela política gera um registro de análise e retorna HTTP 201.
+
+| Cenário | Resultado | Pontuação |
+| --- | --- | --- |
+| Pix de R$ 150,00, conta ativa, dispositivo conhecido | APPROVED | 0 |
+| Pix de R$ 2.500,00, conta ativa, dispositivo novo | REVIEW | 70 |
+| Cartão de R$ 150,00, conta inativa | REJECTED | Não calculada |
+
+Os três registros foram consultados pelo identificador e localizados no histórico. Consulte [os detalhes da homologação](docs/validation.md) para reproduzir os cenários.
+
 ## Como o código está organizado
 
 ```mermaid
@@ -64,16 +82,22 @@ flowchart TD
     Repository --> H2
 ```
 
-O pacote domain não depende do Spring. Isso permite testar as regras sem iniciar um servidor HTTP ou um banco de dados. A configuração Spring monta a fachada e injeta as dependências no serviço.
+O pacote `domain` não depende do Spring. Isso permite testar as regras sem iniciar um servidor HTTP ou um banco de dados. A configuração Spring monta a fachada e injeta as dependências no serviço.
 
 - Singleton: RiskPolicy compartilha a versão e os limites gerais da política demonstrativa.
 - Strategy: PixRiskStrategy e CardRiskStrategy implementam pontuações distintas.
 - Chain of Responsibility: a fachada percorre uma sequência de ValidationRule, interrompendo na primeira rejeição.
 - Facade: RiskAnalysisFacade expõe uma operação única de análise, ocultando a sequência interna.
 
-O histórico é persistido no H2 local, na pasta data/ (ignorada pelo Git). O laboratório original continua em lab/BankGuard.java para mostrar a evolução de Java puro até Spring.
+O histórico é persistido no H2 local, na pasta `data/` (ignorada pelo Git). O laboratório inicial continua em `lab/BankGuard.java` para mostrar a evolução de Java puro até Spring.
 
 Veja [as regras de negócio](docs/business-rules.md) e [as decisões de projeto](docs/design-patterns.md).
+
+## Testes
+
+O projeto tem 15 casos automatizados (10 de domínio e 5 de integração), executáveis com `mvnw clean verify`. A suíte cobre decisões, limites, entradas inválidas, persistência e consulta, paginação e exposição do contrato OpenAPI. O GitHub Actions executa a mesma verificação a cada push e pull request.
+
+A versão candidata foi homologada no Windows 11 com JDK 21 e no GitHub Actions em Linux. A [evidência da homologação](docs/validation.md) registra os resultados reais.
 
 ## Limitações e próximos passos
 
@@ -87,3 +111,7 @@ O motor utiliza uma política simples e determinística. Não é um sistema anti
 - [Spring Boot](https://spring.io/projects/spring-boot)
 
 O projeto foi elaborado para este cenário educacional com apoio de IA. A revisão, o estudo do código e a validação da implementação fazem parte da proposta de aprendizagem.
+
+## Licença
+
+O código do BankGuard é disponibilizado sob a [licença MIT](LICENSE). Os scripts do Maven Wrapper mantêm seus avisos originais da Apache Software Foundation.
