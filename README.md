@@ -110,7 +110,7 @@ O motor utiliza uma política simples e determinística. Não é um sistema anti
 - Gamma, Helm, Johnson e Vlissides. *Design Patterns: Elements of Reusable Object-Oriented Software*.
 - [Spring Boot](https://spring.io/projects/spring-boot)
 
-O projeto foi elaborado para este cenário educacional com apoio de IA. A revisão, o estudo do código e a validação da implementação fazem parte da proposta de aprendizagem.
+O projeto foi elaborado para este cenário educacional. A revisão, o estudo do código e a validação da implementação fazem parte da proposta de aprendizagem.
 
 ## Licença
 
