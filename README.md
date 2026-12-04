@@ -39,6 +39,8 @@ No Linux ou macOS:
 
 Abra [Swagger UI](http://localhost:8080/swagger-ui.html) para experimentar os endpoints. A aplicação atende localmente por padrão, em 127.0.0.1.
 
+[↑ Voltar ao índice](#navegação-rápida)
+
 ## Uma análise na prática
 
 Envie um POST para /api/v1/transactions/analyze com o seguinte corpo:
@@ -62,6 +64,8 @@ A decisão será REVIEW, com 70 pontos e os motivos HIGH_TRANSACTION_AMOUNT e NE
 
 Uma rejeição de negócio também é registrada e retorna HTTP 201. Entradas inválidas devolvem HTTP 400; um identificador válido e inexistente retorna HTTP 404.
 
+[↑ Voltar ao índice](#navegação-rápida)
+
 ## Demonstração
 
 Abaixo está o resultado de uma análise Pix executada no Swagger, com dados sintéticos. A operação de R$ 2.500,00 em um dispositivo novo atingiu 70 pontos e foi encaminhada para revisão.
@@ -77,6 +81,8 @@ A decisão de negócio não é o código HTTP: mesmo uma operação rejeitada pe
 | Cartão de R$ 150,00, conta inativa | REJECTED | Não calculada |
 
 Os três registros foram consultados pelo identificador e localizados no histórico. Consulte [os detalhes da homologação](docs/validation.md) para reproduzir os cenários.
+
+[↑ Voltar ao índice](#navegação-rápida)
 
 ## Como o código está organizado
 
@@ -104,15 +110,21 @@ O histórico é persistido no H2 local, na pasta `data/` (ignorada pelo Git). O 
 
 Veja [as regras de negócio](docs/business-rules.md) e [as decisões de projeto](docs/design-patterns.md).
 
+[↑ Voltar ao índice](#navegação-rápida)
+
 ## Testes
 
 O projeto tem 15 casos automatizados (10 de domínio e 5 de integração), executáveis com `mvnw clean verify`. A suíte cobre decisões, limites, entradas inválidas, persistência e consulta, paginação e exposição do contrato OpenAPI. O GitHub Actions executa a mesma verificação a cada push e pull request.
 
 A versão candidata foi homologada no Windows 11 com JDK 21 e no GitHub Actions em Linux. A [evidência da homologação](docs/validation.md) registra os resultados reais.
 
+[↑ Voltar ao índice](#navegação-rápida)
+
 ## Limitações e próximos passos
 
 O motor utiliza uma política simples e determinística. Não é um sistema antifraude de produção. Não há autenticação, autorização, histórico real de clientes, integração de pagamentos ou calibração de risco. Em uma futura evolução, seria necessário versionar políticas, revisar a segurança e avaliar a qualidade das regras com dados adequados.
+
+[↑ Voltar ao índice](#navegação-rápida)
 
 ## Referências
 
@@ -123,6 +135,10 @@ O motor utiliza uma política simples e determinística. Não é um sistema anti
 
 O projeto foi elaborado para este cenário educacional. A revisão, o estudo do código e a validação da implementação fazem parte da proposta de aprendizagem.
 
+[↑ Voltar ao índice](#navegação-rápida)
+
 ## Licença
 
 O código do BankGuard é disponibilizado sob a [licença MIT](LICENSE). Os scripts do Maven Wrapper mantêm seus avisos originais da Apache Software Foundation.
+
+[↑ Voltar ao índice](#navegação-rápida)
