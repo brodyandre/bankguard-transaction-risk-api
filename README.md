@@ -2,11 +2,22 @@
 
 [![Java CI](https://github.com/brodyandre/bankguard-transaction-risk-api/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brodyandre/bankguard-transaction-risk-api/actions/workflows/ci.yml) ![Java 21](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.16-green) ![Licença MIT](https://img.shields.io/badge/Licença-MIT-blue)
 
-O BankGuard é um projeto de estudo desenvolvido para o desafio de Design Patterns do bootcamp Itaú — Java com Inteligência Artificial, da DIO. A ideia é simular uma análise de risco transacional antes que uma operação financeira possa seguir.
+O BankGuard é um projeto de estudo desenvolvido para o desafio de Design Patterns do bootcamp de Java do Itaú, realizado pela DIO. A ideia é simular uma análise de risco transacional antes que uma operação financeira possa seguir.
 
 Escolhi esse cenário porque as regras variam conforme a modalidade de pagamento. Em vez de concentrar todas as decisões em um único serviço, o projeto separa a análise em estratégias e validações que podem evoluir de forma independente.
 
 Não há movimentação de dinheiro, integração bancária, dados reais ou vínculo operacional com o Itaú. As regras são fictícias e não devem ser usadas para autorizar pagamentos.
+
+## Navegação rápida
+
+- [Executando localmente](#executando-localmente)
+- [Uma análise na prática](#uma-análise-na-prática)
+- [Demonstração](#demonstração)
+- [Como o código está organizado](#como-o-código-está-organizado)
+- [Testes](#testes)
+- [Limitações e próximos passos](#limitações-e-próximos-passos)
+- [Referências](#referências)
+- [Licença](#licença)
 
 ## Executando localmente
 
